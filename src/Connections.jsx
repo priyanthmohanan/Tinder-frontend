@@ -4,6 +4,7 @@ import { BASE_URL } from './utils/constant';
 import { useDispatch } from "react-redux";
 import { useSelector } from 'react-redux'
 import { addConnection } from './utils/connectionSlice';
+import { Link } from 'react-router';
 
 
 
@@ -27,11 +28,11 @@ const Connections = () => {
     fetchConnections();
   }, [])
   if (!connections) return;
-  if (connections ?.length === 0) return <h1  className="flex justify-center my-10">No Connections found</h1>
+  if (connections ?.length === 0) return <h1 className="flex justify-center my-10">No Connections found</h1>
 
 
   return (
-    <div className="my-10 mx-auto max-w-3xl">
+    <div className="my-10 bg-nuetral mx-auto max-w-3xl">
       <h1 className="text-bold text-2xl mb-4">
         Connections
       </h1>
@@ -48,6 +49,9 @@ const Connections = () => {
             <h3 className="text-sm">Age: {connection.age}</h3>
             <h3 className="text-sm capitalize">Gender: {connection.gender}</h3>
             <h3 className="text-sm">About: {connection.about}</h3>
+            <div className="card-actions justify-end">
+              <Link to={"/chat/"+ connection._id}><button  className="btn btn-primary">Chat</button></Link>
+            </div>
           </div>
         </div>
       ))}

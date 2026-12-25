@@ -61,10 +61,13 @@ const Navbar = () => {
                 <li>
                   <Link to="/requests" className="justify-between text-base-content hover:bg-base-200 focus:bg-base-200 focus:text-base-content">
                     Requests
-            </Link>
+                  </Link>                
                 </li>
-                <li onClick={handleLogout} className="justify-between text-base-content hover:bg-base-200 focus:bg-base-200 focus:text-base-content">
-                  Logout
+                <li>
+                  <a onClick={handleLogout}
+                    className="justify-between text-base-content hover:bg-base-200 focus:bg-base-200 focus:text-base-content">
+                    Logout
+                  </a>
                 </li>
               </ul>
             </div>
