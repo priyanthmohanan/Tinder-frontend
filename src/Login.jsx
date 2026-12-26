@@ -25,7 +25,7 @@ const Login = () => {
       })
       console.log("From login", res);
       dispatch(addUser(res.data.user));
-      return navigate('/');
+      return navigate('/feed');
     } catch (err) {
       setError(err ?.response ?.data);
     }

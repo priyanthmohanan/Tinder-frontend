@@ -26,7 +26,7 @@ const Navbar = () => {
   return (
     <div className="navbar bg-neutral text-neutral-content z-50 fixed top-0">
       <div className="flex-1">
-        <Link to="/" className="btn btn-ghost text-xl text-neutral-content hover:bg-neutral-content hover:text-neutral-700">
+        <Link to={user ? '/feed' : '/login'} className="btn btn-ghost text-xl text-neutral-content hover:bg-neutral-content hover:text-neutral-700">
           DevTinder
       </Link>
       </div>
@@ -61,7 +61,7 @@ const Navbar = () => {
                 <li>
                   <Link to="/requests" className="justify-between text-base-content hover:bg-base-200 focus:bg-base-200 focus:text-base-content">
                     Requests
-                  </Link>                
+                  </Link>
                 </li>
                 <li>
                   <a onClick={handleLogout}
